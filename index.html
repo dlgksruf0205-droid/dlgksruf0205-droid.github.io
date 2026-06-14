@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이한결 | Rookie Developer Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter & Gothic) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            900: '#4c1d95',
+                        },
+                        dark: {
+                            900: '#0b0f19',
+                            800: '#111827',
+                            700: '#1f2937',
+                            600: '#374151',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6;
+        }
+        /* Custom Glowing Effect */
+        .glow-effect {
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+        }
+        .glow-text {
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-gray-100 font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-dark-900/80 backdrop-blur-md border-b border-gray-800/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2">
+                <span class="text-2xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-indigo-400">H.G. LEE</span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="text-sm font-medium text-gray-300 hover:text-brand-500 transition-colors">소개</a>
+                <a href="#skills" class="text-sm font-medium text-gray-300 hover:text-brand-500 transition-colors">기술 스택</a>
+                <a href="#projects" class="text-sm font-medium text-gray-300 hover:text-brand-500 transition-colors">프로젝트</a>
+                <a href="#playzone" class="text-sm font-medium text-gray-300 hover:text-brand-500 transition-colors flex items-center gap-1.5">
+                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                    미니 게임 (Hobby)
+                </a>
+                <a href="#contact" class="text-sm font-medium text-gray-300 hover:text-brand-500 transition-colors">연락처</a>
+            </nav>
+
+            <div class="hidden md:block">
+                <a href="#playzone" class="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white bg-gradient-to-r from-brand-600 to-indigo-600 rounded-full hover:from-brand-700 hover:to-indigo-700 transition-all duration-300 glow-effect">
+                    게임 플레이하기 <i class="fa-solid fa-gamepad ml-1"></i>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-400 hover:text-white focus:outline-none">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-800 border-b border-gray-800 px-4 py-4 space-y-3">
+            <a href="#about" class="block text-base font-medium text-gray-300 hover:text-brand-500 py-1">소개</a>
+            <a href="#skills" class="block text-base font-medium text-gray-300 hover:text-brand-500 py-1">기술 스택</a>
+            <a href="#projects" class="block text-base font-medium text-gray-300 hover:text-brand-500 py-1">프로젝트</a>
+            <a href="#playzone" class="block text-base font-medium text-gray-300 hover:text-brand-500 py-1">미니 게임</a>
+            <a href="#contact" class="block text-base font-medium text-gray-300 hover:text-brand-500 py-1">연락처</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+        <!-- Techy Background Grid & Circles -->
+        <div class="absolute inset-0 z-0 bg-[linear-gradient(to_right,#111827_1px,transparent_1px),linear-gradient(to_bottom,#111827_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]"></div>
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-900/20 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-900/20 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs font-semibold mb-6 animate-fade-in">
+                <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                꾸준히 노력하며 성장하는 루키 개발자
+            </div>
+            
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6">
+                안녕하세요, <br class="sm:hidden"> 
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-purple-400 to-indigo-400 font-black">이한결</span>입니다.
+            </h1>
+            
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-gray-400 leading-relaxed mb-10">
+                동양미래대학교 컴퓨터소프트웨어공학과에서 훌륭한 개발자로 거듭나기 위해 매일 배움을 멈추지 않습니다. 
+                제 취미는 <span class="text-brand-400 font-semibold underline decoration-brand-500 underline-offset-4">재미있는 미니 게임</span>을 만드는 것입니다. 
+                아래에서 직접 플레이해보세요!
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#playzone" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-600 hover:bg-brand-700 font-bold transition-all duration-300 flex items-center justify-center gap-2 glow-effect">
+                    <i class="fa-solid fa-gamepad text-lg"></i> 게임 플레이하러 가기
+                </a>
+                <a href="#about" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-dark-800 hover:bg-dark-700 border border-gray-700 font-medium transition-all duration-300 flex items-center justify-center gap-2">
+                    자기소개 보기 <i class="fa-solid fa-arrow-down text-sm"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 text-gray-500 text-xs">
+            <span>Scroll Down</span>
+            <i class="fa-solid fa-chevron-down animate-bounce-slow"></i>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-24 relative bg-dark-800/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-xs uppercase tracking-widest text-brand-500 font-bold mb-3">About Me</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">어제보다 오늘 더 성장하는 이한결</p>
+                <div class="w-16 h-1 bg-brand-500 mx-auto mt-4 rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Avatar / Visual Column -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative group">
+                        <div class="absolute -inset-1.5 bg-gradient-to-r from-brand-600 to-indigo-600 rounded-3xl blur opacity-70 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                        <div class="relative bg-dark-900 rounded-2xl p-8 text-center w-80 sm:w-96 flex flex-col items-center">
+                            <div class="w-32 h-32 rounded-full bg-brand-900/30 flex items-center justify-center border-2 border-brand-500 mb-6 relative overflow-hidden">
+                                <i class="fa-solid fa-laptop-code text-5xl text-brand-400"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2">이한결</h3>
+                            <p class="text-sm text-brand-400 font-semibold mb-4">동양미래대학교 컴퓨터소프트웨어공학과</p>
+                            
+                            <div class="w-full space-y-3 pt-6 border-t border-gray-800 text-left text-sm text-gray-300">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-location-dot text-brand-500 w-5"></i>
+                                    <span>대한민국, 서울특별시</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-envelope text-brand-500 w-5"></i>
+                                    <span>gyul.developer@email.com</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-gamepad text-brand-500 w-5"></i>
+                                    <span>미니 웹 게임 제작 (Hobby)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Content Column -->
+                <div class="lg:col-span-7 space-y-6">
+                    <h4 class="text-2xl font-bold text-white">꾸준함이라는 가장 강력한 무기를 가진 루키 개발자</h4>
+                    <p class="text-gray-400 leading-relaxed">
+                        안녕하세요! 소프트웨어 개발을 향한 끝없는 호기심을 지닌 이한결입니다. 
+                        어려운 문제 상황이나 디버깅 문제에 부딪혔을 때, 쉽게 포기하지 않고 집요하게 파고들어 원인을 분석하고 해결해 나가는 개발 루틴을 즐깁니다.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed">
+                        특히, 자바스크립트의 캔버스를 활용하여 독창적인 구조의 **간단한 미니 게임**들을 설계하고 구현하는 것이 제 주요 흥미분야입니다. 
+                        동료들과 배운 것을 공유하고, 피드백을 수용하여 더 고품질의 직관적인 코드를 짜기 위해 항상 노력하고 있습니다.
+                    </p>
+
+                    <!-- Fast Facts Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <div class="p-4 rounded-xl bg-dark-900 border border-gray-800 hover:border-brand-500/50 transition-all">
+                            <div class="text-brand-400 font-bold text-lg mb-1"><i class="fa-solid fa-graduation-cap mr-2"></i> 학력 및 소속</div>
+                            <p class="text-sm text-gray-400">동양미래대학교 컴퓨터소프트웨어공학과 재학</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-dark-900 border border-gray-800 hover:border-brand-500/50 transition-all">
+                            <div class="text-brand-400 font-bold text-lg mb-1"><i class="fa-solid fa-heart mr-2"></i> 관심 및 취미</div>
+                            <p class="text-sm text-gray-400">웹 프론트엔드, 자바스크립트 미니 게임 기획 및 개발</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-xs uppercase tracking-widest text-brand-500 font-bold mb-3">Skills</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">저를 표현하는 기술 스택</p>
+                <div class="w-16 h-1 bg-brand-500 mx-auto mt-4 rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Frontend Card -->
+                <div class="bg-dark-800 border border-gray-800 rounded-2xl p-6 hover:border-brand-500/50 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brand-900/30 flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-code text-2xl text-brand-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Frontend Development</h3>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-500"></i> HTML5 & CSS3 웹 구조화</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-500"></i> Tailwind CSS 반응형 레이아웃</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-500"></i> ES6+ JavaScript 기본 및 심화</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-500"></i> DOM 제어 및 비동기 프로그래밍</li>
+                    </ul>
+                </div>
+
+                <!-- Game Dev Card -->
+                <div class="bg-dark-800 border border-gray-800 rounded-2xl p-6 hover:border-brand-500/50 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brand-900/30 flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-gamepad text-2xl text-brand-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Game Dev & Creative</h3>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-500"></i> HTML5 Canvas API 드로잉</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-500"></i> 게임 루프(RequestAnimationFrame) 설계</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-500"></i> 객체 충돌 판정 및 물리 엔진 제어</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-500"></i> 2D 스프라이트 렌더링 및 키보드 조작</li>
+                    </ul>
+                </div>
+
+                <!-- Tools & Cooperation Card -->
+                <div class="bg-dark-800 border border-gray-800 rounded-2xl p-6 hover:border-brand-500/50 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brand-900/30 flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-toolbox text-2xl text-brand-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Tools & Others</h3>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-500"></i> Git & GitHub 버전 관리</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-500"></i> GitHub Pages를 활용한 웹 배포</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-500"></i> VS Code 최적 개발 환경</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-500"></i> AI 프롬프트 엔지니어링 활용</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-dark-800/40 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-xs uppercase tracking-widest text-brand-500 font-bold mb-3">Projects</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">진행한 프로젝트 아카이브</p>
+                <div class="w-16 h-1 bg-brand-500 mx-auto mt-4 rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-dark-900 rounded-2xl border border-gray-800 overflow-hidden group hover:border-brand-500/50 transition-all duration-300">
+                    <div class="h-48 bg-gradient-to-br from-brand-900/40 to-indigo-900/40 flex items-center justify-center relative overflow-hidden">
+                        <i class="fa-solid fa-gamepad text-6xl text-brand-400/40 group-hover:scale-110 transition-transform duration-300"></i>
+                        <span class="absolute bottom-3 right-3 bg-brand-600 text-white text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded">JS Canvas</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">Bug Hunter: Web Mini Game</h3>
+                        <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                            사용자가 우주선을 조종하여 떨어지는 악성 버그를 피하고 개발 자원(스타)을 수집하는 반응형 아케이드 미니 게임입니다.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            <span class="text-[11px] bg-dark-800 text-gray-300 px-2.5 py-1 rounded-full">HTML5 Canvas</span>
+                            <span class="text-[11px] bg-dark-800 text-gray-300 px-2.5 py-1 rounded-full">JavaScript</span>
+                        </div>
+                        <a href="#playzone" class="text-xs font-bold text-brand-400 hover:text-brand-300 inline-flex items-center gap-1">
+                            하단에서 게임하기 <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-dark-900 rounded-2xl border border-gray-800 overflow-hidden group hover:border-brand-500/50 transition-all duration-300">
+                    <div class="h-48 bg-gradient-to-br from-purple-900/40 to-dark-800 flex items-center justify-center relative overflow-hidden">
+                        <i class="fa-solid fa-address-card text-6xl text-purple-400/40 group-hover:scale-110 transition-transform duration-300"></i>
+                        <span class="absolute bottom-3 right-3 bg-brand-600 text-white text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded">Web App</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">이한결 개인 포트폴리오 웹</h3>
+                        <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                            나만의 정체성과 미니 게임 놀이터가 담긴, 완벽히 반응형인 루키 개발자 이한결의 프리미엄 포트폴리오 웹사이트입니다.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            <span class="text-[11px] bg-dark-800 text-gray-300 px-2.5 py-1 rounded-full">HTML5</span>
+                            <span class="text-[11px] bg-dark-800 text-gray-300 px-2.5 py-1 rounded-full">Tailwind CSS</span>
+                        </div>
+                        <a href="#" class="text-xs font-bold text-brand-400 hover:text-brand-300 inline-flex items-center gap-1">
+                            자세히 보기 (현재 사이트) <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-dark-900 rounded-2xl border border-gray-800 overflow-hidden group hover:border-brand-500/50 transition-all duration-300">
+                    <div class="h-48 bg-gradient-to-br from-blue-900/40 to-dark-800 flex items-center justify-center relative overflow-hidden">
+                        <i class="fa-solid fa-code-fork text-6xl text-blue-400/40 group-hover:scale-110 transition-transform duration-300"></i>
+                        <span class="absolute bottom-3 right-3 bg-brand-600 text-white text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded">Open Source</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">Algorithm & Toy Projects</h3>
+                        <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                            자료구조 및 알고리즘 학습 과정에서 작성한 자바스크립트 토이 코드와 소스들을 수집 및 분류한 레포지토리입니다.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            <span class="text-[11px] bg-dark-800 text-gray-300 px-2.5 py-1 rounded-full">Algorithms</span>
+                            <span class="text-[11px] bg-dark-800 text-gray-300 px-2.5 py-1 rounded-full">GitHub Docs</span>
+                        </div>
+                        <a href="https://github.com" target="_blank" class="text-xs font-bold text-brand-400 hover:text-brand-300 inline-flex items-center gap-1">
+                            GitHub 방문 <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Play Zone Section (Hobby Game) -->
+    <section id="playzone" class="py-24 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-xs uppercase tracking-widest text-emerald-400 font-bold mb-3 flex items-center justify-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Interactive Playground
+                </h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">이한결의 취미: 미니 게임 놀이터</p>
+                <p class="text-sm text-gray-400 mt-3">버그를 회피하고 개발 스타(⭐)를 획득하여 루키 개발자를 성장시키세요!</p>
+                <div class="w-16 h-1 bg-emerald-500 mx-auto mt-4 rounded"></div>
+            </div>
+
+            <!-- Game Container -->
+            <div class="relative bg-dark-800 border-2 border-emerald-500/30 rounded-2xl p-6 glow-effect">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="px-2.5 py-1 rounded bg-dark-900 text-emerald-400 text-xs font-bold border border-emerald-500/20">
+                            SCORE: <span id="game-score">0</span>
+                        </span>
+                        <span class="px-2.5 py-1 rounded bg-dark-900 text-amber-400 text-xs font-bold border border-amber-500/20">
+                            BEST: <span id="game-highscore">0</span>
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="btn-start" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-bold text-xs text-white transition-all">
+                            게임 시작
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game Screen Wrapper -->
+                <div class="relative w-full aspect-[16/9] max-h-[360px] bg-dark-900 rounded-xl overflow-hidden border border-gray-800">
+                    <canvas id="game-canvas" class="block w-full h-full"></canvas>
+
+                    <!-- Game Overlay (Intro/Over) -->
+                    <div id="game-overlay" class="absolute inset-0 bg-dark-950/90 flex flex-col items-center justify-center text-center p-6 transition-all duration-300">
+                        <div class="w-16 h-16 rounded-full bg-emerald-500/10 border-2 border-emerald-500/50 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-gamepad text-3xl text-emerald-400"></i>
+                        </div>
+                        <h4 id="overlay-title" class="text-xl sm:text-2xl font-black text-white mb-2">Bug Hunter v1.0</h4>
+                        <p id="overlay-text" class="text-xs sm:text-sm text-gray-400 max-w-sm mb-6 leading-relaxed">
+                            우주선을 마우스/터치 혹은 방향키(←, →)로 조절하여 버그(👾)를 피하고 학습 스타(⭐)를 먹으세요!
+                        </p>
+                        <button id="btn-overlay-action" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 font-bold text-sm text-white glow-effect">
+                            게임 시작하기
+                        </button>
+                    </div>
+                </div>
+
+                <!-- On-Screen Mobile Controls -->
+                <div class="mt-4 flex justify-between items-center md:hidden">
+                    <p class="text-[11px] text-gray-500">모바일 기기는 터치 드래그로 조종할 수 있습니다.</p>
+                    <div class="flex gap-2">
+                        <button id="ctrl-left" class="w-14 h-14 rounded-xl bg-dark-900 border border-gray-800 text-white active:bg-brand-600 transition-colors flex items-center justify-center text-lg select-none">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <button id="ctrl-right" class="w-14 h-14 rounded-xl bg-dark-900 border border-gray-800 text-white active:bg-brand-600 transition-colors flex items-center justify-center text-lg select-none">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+        const scoreEl = document.getElementById('game-score');
+        const highscoreEl = document.getElementById('game-highscore');
+        const btnStart = document.getElementById('btn-start');
+        const btnOverlayAction = document.getElementById('btn-overlay-action');
+        const gameOverlay = document.getElementById('game-overlay');
+        const overlayTitle = document.getElementById('overlay-title');
+        const overlayText = document.getElementById('overlay-text');
+
+        // Audio Alternatives (Visual feedback details)
+        let particles = [];
+        let stars = [];
+        let bugs = [];
+        let score = 0;
+        let highscore = localStorage.getItem('hg_game_highscore') || 0;
+        highscoreEl.textContent = highscore;
+
+        let gameActive = false;
+        let player = {
+            x: 0,
+            y: 0,
+            width: 40,
+            height: 40,
+            speed: 8,
+            targetX: 0
+        };
+
+        // Resize Canvas dynamically
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            player.y = canvas.height - 60;
+            if(!gameActive) {
+                player.x = canvas.width / 2 - player.width / 2;
+            }
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Mobile Controls Variables
+        let leftPressed = false;
+        let rightPressed = false;
+
+        // Listeners for Keyboard
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'a') leftPressed = true;
+            if (e.key === 'ArrowRight' || e.key === 'd') rightPressed = true;
+        });
+        window.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'a') leftPressed = false;
+            if (e.key === 'ArrowRight' || e.key === 'd') rightPressed = false;
+        });
+
+        // Listeners for Touch/Mouse control inside canvas
+        function movePlayerToMouse(clientX) {
+            const rect = canvas.getBoundingClientRect();
+            const relativeX = clientX - rect.left;
+            player.x = (relativeX / rect.width) * canvas.width - player.width / 2;
+            // Bound inside canvas
+            if (player.x < 0) player.x = 0;
+            if (player.x > canvas.width - player.width) player.x = canvas.width - player.width;
+        }
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (gameActive) movePlayerToMouse(e.clientX);
+        });
+        canvas.addEventListener('touchmove', (e) => {
+            if (gameActive && e.touches.length > 0) {
+                movePlayerToMouse(e.touches[0].clientX);
+            }
+        }, { passive: true });
+
+        // Mobile Button Listeners
+        const ctrlLeft = document.getElementById('ctrl-left');
+        const ctrlRight = document.getElementById('ctrl-right');
+        ctrlLeft.addEventListener('touchstart', (e) => { leftPressed = true; e.preventDefault(); });
+        ctrlLeft.addEventListener('touchend', () => leftPressed = false);
+        ctrlRight.addEventListener('touchstart', (e) => { rightPressed = true; e.preventDefault(); });
+        ctrlRight.addEventListener('touchend', () => rightPressed = false);
+
+        // Particle Class
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.size = Math.random() * 3 + 2;
+                this.speedX = (Math.random() - 0.5) * 6;
+                this.speedY = (Math.random() - 0.5) * 6;
+                this.life = 1.0;
+                this.decay = Math.random() * 0.05 + 0.02;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.life -= this.decay;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.life;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Entity Spawn Logic
+        function spawnEntities() {
+            if (Math.random() < 0.03) {
+                // Spawn Star (⭐)
+                stars.push({
+                    x: Math.random() * (canvas.width - 25),
+                    y: -30,
+                    size: 24,
+                    speed: Math.random() * 2 + 2
+                });
+            }
+            if (Math.random() < 0.04) {
+                // Spawn Bug (👾)
+                bugs.push({
+                    x: Math.random() * (canvas.width - 25),
+                    y: -30,
+                    size: 25,
+                    speed: Math.random() * 3 + 3
+                });
+            }
+        }
+
+        function createBurst(x, y, color) {
+            for (let i = 0; i < 15; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function triggerGameOver() {
+            gameActive = false;
+            gameOverlay.classList.remove('hidden');
+            overlayTitle.textContent = "GAME OVER";
+            overlayTitle.className = "text-xl sm:text-2xl font-black text-rose-500 mb-2";
+            overlayText.innerHTML = `버그에 부딪혔습니다! 개발 스타를 모으는 동안 획득한 점수: <strong class="text-white text-lg">${score}</strong>`;
+            btnOverlayAction.textContent = "다시 시도하기";
+            btnOverlayAction.className = "px-6 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 font-bold text-sm text-white glow-effect";
+            btnStart.textContent = "재시작";
+
+            if (score > highscore) {
+                highscore = score;
+                localStorage.setItem('hg_game_highscore', highscore);
+                highscoreEl.textContent = highscore;
+            }
+        }
+
+        function startGame() {
+            score = 0;
+            scoreEl.textContent = score;
+            stars = [];
+            bugs = [];
+            particles = [];
+            gameActive = true;
+            resizeCanvas();
+            gameOverlay.classList.add('hidden');
+            btnStart.textContent = "초기화";
+        }
+
+        // Game Loop
+        function gameLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw Background Dust
+            ctx.fillStyle = '#111827';
+            
+            if (gameActive) {
+                spawnEntities();
+
+                // Player Keyboard Movement
+                if (leftPressed && player.x > 0) {
+                    player.x -= player.speed;
+                }
+                if (rightPressed && player.x < canvas.width - player.width) {
+                    player.x += player.speed;
+                }
+
+                // Draw Player (💻 Emoji Styled or Custom Ship shape)
+                ctx.save();
+                ctx.font = `${player.height}px sans-serif`;
+                ctx.textBaseline = 'top';
+                ctx.fillText('🚀', player.x, player.y);
+                ctx.restore();
+
+                // Update & Draw Stars
+                for (let i = stars.length - 1; i >= 0; i--) {
+                    let s = stars[i];
+                    s.y += s.speed;
+                    
+                    // Draw Star
+                    ctx.save();
+                    ctx.font = `${s.size}px sans-serif`;
+                    ctx.fillText('⭐', s.x, s.y);
+                    ctx.restore();
+
+                    // Collision Check
+                    if (s.x < player.x + player.width &&
+                        s.x + s.size > player.x &&
+                        s.y < player.y + player.height &&
+                        s.y + s.size > player.y) {
+                        
+                        score += 10;
+                        scoreEl.textContent = score;
+                        createBurst(s.x + s.size/2, s.y + s.size/2, '#f59e0b');
+                        stars.splice(i, 1);
+                        continue;
+                    }
+
+                    // Remove if out of screen
+                    if (s.y > canvas.height) {
+                        stars.splice(i, 1);
+                    }
+                }
+
+                // Update & Draw Bugs
+                for (let i = bugs.length - 1; i >= 0; i--) {
+                    let b = bugs[i];
+                    b.y += b.speed;
+
+                    // Draw Bug
+                    ctx.save();
+                    ctx.font = `${b.size}px sans-serif`;
+                    ctx.fillText('👾', b.x, b.y);
+                    ctx.restore();
+
+                    // Collision Check
+                    if (b.x < player.x + player.width &&
+                        b.x + b.size > player.x &&
+                        b.y < player.y + player.height &&
+                        b.y + b.size > player.y) {
+                        
+                        createBurst(player.x + player.width/2, player.y + player.height/2, '#ef4444');
+                        triggerGameOver();
+                        break;
+                    }
+
+                    // Remove if out of screen
+                    if (b.y > canvas.height) {
+                        bugs.splice(i, 1);
+                    }
+                }
+            } else {
+                // Static idle rendering
+                ctx.save();
+                ctx.font = `${player.height}px sans-serif`;
+                ctx.fillText('🚀', player.x, player.y);
+                ctx.restore();
+            }
+
+            // Update & Draw Explosion Particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                let p = particles[i];
+                p.update();
+                p.draw();
+                if (p.life <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Action Trigger
+        btnStart.addEventListener('click', startGame);
+        btnOverlayAction.addEventListener('click', startGame);
+
+        window.onload = function() {
+            gameLoop();
+        };
+    </script>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative bg-dark-800/40">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-xs uppercase tracking-widest text-brand-500 font-bold mb-3">Contact</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">커넥션 연결하기</p>
+                <div class="w-16 h-1 bg-brand-500 mx-auto mt-4 rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Info Column -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-white">함께 이야기해 보아요!</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        새로운 피드백, 협업 프로젝트 제안, 또는 게임 아이디어 등이 있다면 언제든지 환영합니다. 
+                        언제든 이한결 개발자의 핑(Ping)을 날려주세요!
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-dark-900 border border-gray-800">
+                            <div class="w-10 h-10 rounded-lg bg-brand-900/40 flex items-center justify-center text-brand-400">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">Email Address</p>
+                                <p class="text-sm font-semibold text-gray-200">gyul.developer@email.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-dark-900 border border-gray-800">
+                            <div class="w-10 h-10 rounded-lg bg-brand-900/40 flex items-center justify-center text-brand-400">
+                                <i class="fa-brands fa-github"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500">GitHub Profile</p>
+                                <a href="https://github.com" target="_blank" class="text-sm font-semibold text-gray-200 hover:text-brand-400 transition-colors">
+                                    github.com/leehangyul
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simple Interactive Contact Form -->
+                <div class="bg-dark-900 rounded-2xl p-6 border border-gray-800">
+                    <form id="contact-form" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-2 uppercase">성함</label>
+                            <input type="text" required class="w-full bg-dark-800 border border-gray-700 focus:border-brand-500 focus:outline-none rounded-xl px-4 py-3 text-sm text-gray-200 transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-2 uppercase">이메일 주소</label>
+                            <input type="email" required class="w-full bg-dark-800 border border-gray-700 focus:border-brand-500 focus:outline-none rounded-xl px-4 py-3 text-sm text-gray-200 transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-2 uppercase">메시지 내용</label>
+                            <textarea rows="4" required class="w-full bg-dark-800 border border-gray-700 focus:border-brand-500 focus:outline-none rounded-xl px-4 py-3 text-sm text-gray-200 transition-colors"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 font-bold text-sm text-white transition-all glow-effect">
+                            메시지 발송하기
+                        </button>
+                    </form>
+                    
+                    <!-- Message Toast/Box (Success) -->
+                    <div id="toast-success" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm text-center">
+                        성공적으로 전송되었습니다! (가상의 이메일 전송)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 bg-dark-950 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex flex-col items-center md:items-start">
+                <span class="text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-indigo-400">H.G. LEE</span>
+                <p class="text-xs text-gray-500 mt-2">동양미래대학교 컴퓨터소프트웨어공학과 SW개발도구활용 실습 과제</p>
+            </div>
+            
+            <p class="text-xs text-gray-400 text-center md:text-right">
+                &copy; 2026 이한결. All rights reserved. <br>
+                Designed and built with modern Tailwind CSS & generative AI canvas guidelines.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Interactive Mobile Menu toggle logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when items are clicked
+        const menuLinks = mobileMenu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Contact Form Interactivity (Fake submit)
+        const contactForm = document.getElementById('contact-form');
+        const toastSuccess = document.getElementById('toast-success');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            toastSuccess.classList.remove('hidden');
+            contactForm.reset();
+            setTimeout(() => {
+                toastSuccess.classList.add('hidden');
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
